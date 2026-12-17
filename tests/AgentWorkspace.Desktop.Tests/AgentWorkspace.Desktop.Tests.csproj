@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><IsPackable>false</IsPackable><IsTestProject>true</IsTestProject><UseWPF>true</UseWPF></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../src/AgentWorkspace.Desktop/AgentWorkspace.Desktop.csproj"/></ItemGroup>
+ <ItemGroup><Using Include="System.IO"/></ItemGroup>
+ <ItemGroup><PackageReference Include="Microsoft.NET.Test.Sdk"/><PackageReference Include="xunit"/><PackageReference Include="xunit.runner.visualstudio"><PrivateAssets>all</PrivateAssets></PackageReference><PackageReference Include="FlaUI.UIA3"/></ItemGroup>
+</Project>

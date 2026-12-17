@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Theme xmlns="http://wixtoolset.org/schemas/v4/thmutil">
+  <Font Id="0" Height="-14" Weight="400" Foreground="windowtext" Background="window">Microsoft YaHei UI</Font>
+  <Font Id="1" Height="-26" Weight="700" Foreground="windowtext" Background="window">Microsoft YaHei UI</Font>
+  <Font Id="2" Height="-14" Weight="400" Foreground="graytext">Microsoft YaHei UI</Font>
+  <Font Id="3" Height="-15" Weight="700" Foreground="windowtext">Microsoft YaHei UI</Font>
+  <Font Id="4" Height="-20" Weight="700" Foreground="windowtext">Microsoft YaHei UI</Font>
+  <Font Id="5" Height="-13" Weight="400" Foreground="graytext" Background="window">Microsoft YaHei UI</Font>
+  <Font Id="6" Height="-15" Weight="700" Foreground="FFFFFF">Microsoft YaHei UI</Font>
+  <Image Id="primary" ImageFile="primary.png" />
+  <Image Id="primary-hover" ImageFile="primary-hover.png" />
+  <Image Id="primary-pressed" ImageFile="primary-pressed.png" />
+
+  <Window Width="632" Height="368" HexStyle="10ca0000" FontId="0" Caption="#(loc.Caption)" IconFile="setup.ico">
+    <Label X="102" Y="26" Width="-28" Height="35" FontId="1" Visible="yes" DisablePrefix="yes">Agent Workspace</Label>
+    <Label X="104" Y="63" Width="-28" Height="24" FontId="5" Visible="yes" DisablePrefix="yes">#(loc.Version)</Label>
+    <ImageControl X="28" Y="24" Width="60" Height="60" ImageFile="logo.png" Visible="yes" />
+
+    <Page Name="Loading">
+      <Label X="32" Y="132" Width="-32" Height="30" FontId="4">#(loc.Loading)</Label>
+    </Page>
+    <Page Name="Install">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">#(loc.InstallHeading)</Label>
+      <Label X="32" Y="162" Width="-32" Height="25" FontId="2">#(loc.InstallMessage)</Label>
+      <Label X="32" Y="212" Width="-32" Height="24" FontId="3">#(loc.Folder)</Label>
+      <Label X="32" Y="243" Width="-32" Height="46" FontId="0" DisablePrefix="yes">[InstallFolder]</Label>
+      <Button Name="OptionsButton" X="32" Y="-26" Width="104" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Options)</Text>
+        <ChangePageAction Page="Options" />
+      </Button>
+      <Button Name="InstallCancelButton" X="-147" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Cancel)</Text>
+        <CloseWindowAction />
+      </Button>
+      <Button Name="InstallButton" X="-32" Y="-26" Width="104" Height="36" FontId="6" TabStop="yes">
+        <Text>#(loc.Install)</Text>
+        <ButtonImage ImageId="primary" />
+        <ButtonHoverImage ImageId="primary-hover" />
+        <ButtonSelectedImage ImageId="primary-pressed" />
+      </Button>
+    </Page>
+    <Page Name="Options">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">#(loc.Options)</Label>
+      <Label X="32" Y="171" Width="-32" Height="24" FontId="3">#(loc.Folder)</Label>
+      <Editbox Name="InstallFolder" X="32" Y="204" Width="-130" Height="30" HexStyle="00000880" FontId="0" TabStop="yes" />
+      <Button X="-32" Y="202" Width="86" Height="34" FontId="0" TabStop="yes">
+        <Text>#(loc.Browse)</Text>
+        <BrowseDirectoryAction VariableName="InstallFolder" />
+      </Button>
+      <Checkbox Name="DesktopShortcut" X="32" Y="257" Width="-32" Height="26" FontId="0" TabStop="yes">#(loc.DesktopShortcut)</Checkbox>
+      <Button X="-32" Y="-26" Width="104" Height="36" FontId="3" TabStop="yes">
+        <Text>#(loc.Back)</Text>
+        <ChangePageAction Page="Install" />
+      </Button>
+    </Page>
+    <Page Name="Progress">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">#(loc.ProgressHeading)</Label>
+      <Label Name="OverallProgressPackageText" X="32" Y="175" Width="-110" Height="25" FontId="0">#(loc.Loading)</Label>
+      <Label Name="OverallCalculatedProgressText" X="-32" Y="175" Width="60" Height="25" FontId="0" />
+      <Progressbar Name="OverallCalculatedProgressbar" X="32" Y="211" Width="-32" Height="12" />
+      <Button Name="ProgressCancelButton" X="-32" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">#(loc.Cancel)</Button>
+    </Page>
+    <Page Name="Modify">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">#(loc.ModifyHeading)</Label>
+      <Label X="32" Y="170" Width="-32" Height="58" FontId="2">#(loc.MaintenanceMessage)</Label>
+      <Button Name="RepairButton" X="32" Y="-26" Width="104" Height="36" FontId="0" TabStop="yes" HideWhenDisabled="yes">#(loc.Repair)</Button>
+      <Button Name="UninstallButton" X="146" Y="-26" Width="104" Height="36" FontId="0" TabStop="yes">#(loc.Uninstall)</Button>
+      <Button X="-32" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Close)</Text>
+        <CloseWindowAction />
+      </Button>
+    </Page>
+    <Page Name="Success">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">
+        <Text>#(loc.SuccessHeading)</Text>
+        <Text Condition="WixBundleAction = 3 OR WixBundleAction = 4">#(loc.UninstallComplete)</Text>
+        <Text Condition="WixBundleAction = 6">#(loc.InstallComplete)</Text>
+        <Text Condition="WixBundleAction = 8">#(loc.RepairComplete)</Text>
+      </Label>
+      <Label X="32" Y="170" Width="-32" Height="52" FontId="2" VisibleCondition="WixBundleAction = 6 AND NOT WixStdBARestartRequired">#(loc.LaunchMessage)</Label>
+      <Label X="32" Y="170" Width="-32" Height="52" FontId="2" VisibleCondition="WixStdBARestartRequired">#(loc.RestartMessage)</Label>
+      <Button Name="LaunchButton" X="-32" Y="-26" Width="104" Height="36" FontId="6" TabStop="yes" HideWhenDisabled="yes">
+        <Text>#(loc.Launch)</Text>
+        <ButtonImage ImageId="primary" />
+        <ButtonHoverImage ImageId="primary-hover" />
+        <ButtonSelectedImage ImageId="primary-pressed" />
+      </Button>
+      <Button Name="SuccessRestartButton" X="-32" Y="-26" Width="104" Height="36" FontId="3" TabStop="yes" HideWhenDisabled="yes">#(loc.Restart)</Button>
+      <Button Name="SuccessCloseButton" X="32" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Close)</Text>
+        <CloseWindowAction />
+      </Button>
+    </Page>
+    <Page Name="Failure">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">
+        <Text>#(loc.FailureHeading)</Text>
+        <Text Condition="NOT WixBundleInstalled AND ExistingMsi = 5">#(loc.AlreadyInstalled)</Text>
+      </Label>
+      <Hypertext Name="FailureMessageText" X="32" Y="171" Width="-32" Height="68" FontId="0" TabStop="yes" HideWhenDisabled="yes" />
+      <Hypertext Name="FailureLogFileLink" X="32" Y="241" Width="-32" Height="32" FontId="0" TabStop="yes" HideWhenDisabled="yes" VisibleCondition="WixBundleInstalled OR ExistingMsi &lt;&gt; 5">#(loc.ViewLog)</Hypertext>
+      <Label X="32" Y="274" Width="-32" Height="32" FontId="2" VisibleCondition="WixStdBARestartRequired">#(loc.RestartMessage)</Label>
+      <Button Name="FailureRestartButton" X="-131" Y="-26" Width="104" Height="36" FontId="0" TabStop="yes" HideWhenDisabled="yes">#(loc.Restart)</Button>
+      <Button Name="FailureCloseButton" X="-32" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Close)</Text>
+        <CloseWindowAction />
+      </Button>
+    </Page>
+    <Page Name="Help">
+      <Label X="32" Y="124" Width="-32" Height="33" FontId="4">#(loc.HelpHeading)</Label>
+      <Label X="32" Y="171" Width="-32" Height="100" FontId="0" DisablePrefix="yes">#(loc.HelpText)</Label>
+      <Button X="-32" Y="-26" Width="88" Height="36" FontId="0" TabStop="yes">
+        <Text>#(loc.Close)</Text>
+        <CloseWindowAction />
+      </Button>
+    </Page>
+  </Window>
+</Theme>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization Culture="zh-CN" Language="2052" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="Caption" Value="[WixBundleName] 安装程序" />
+  <String Id="Version" Value="版本 [WixBundleVersion] · Windows x64" />
+  <String Id="Loading" Value="正在检查安装状态…" />
+  <String Id="InstallHeading" Value="安装到此电脑" />
+  <String Id="InstallMessage" Value="安装到当前 Windows 用户。安装完成后可从开始菜单打开。" />
+  <String Id="Folder" Value="安装位置" />
+  <String Id="Options" Value="安装选项" />
+  <String Id="Browse" Value="浏览…" />
+  <String Id="DesktopShortcut" Value="创建桌面快捷方式" />
+  <String Id="Back" Value="返回" />
+  <String Id="Install" Value="立即安装" />
+  <String Id="Cancel" Value="取消" />
+  <String Id="Close" Value="关闭" />
+  <String Id="ConfirmCancelMessage" Value="要取消当前操作吗？" />
+  <String Id="ProgressHeading" Value="正在处理，请稍候" />
+  <String Id="ExecuteUpgradeRelatedBundleMessage" Value="正在处理旧版本" />
+  <String Id="ModifyHeading" Value="管理 Agent Workspace" />
+  <String Id="MaintenanceMessage" Value="可修复程序文件或卸载应用。卸载会保留聊天记录、配置和已生成的产物。" />
+  <String Id="Repair" Value="修复" />
+  <String Id="Uninstall" Value="卸载" />
+  <String Id="SuccessHeading" Value="操作已完成" />
+  <String Id="InstallComplete" Value="安装完成" />
+  <String Id="UninstallComplete" Value="卸载完成" />
+  <String Id="RepairComplete" Value="修复完成" />
+  <String Id="LaunchMessage" Value="现在可打开 Agent Workspace，以后也可以从开始菜单启动。" />
+  <String Id="Launch" Value="打开应用" />
+  <String Id="Restart" Value="重新启动" />
+  <String Id="RestartMessage" Value="请重新启动 Windows 以完成操作。" />
+  <String Id="FailureHeading" Value="操作未完成" />
+  <String Id="AlreadyInstalled" Value="此版本已安装" />
+  <String Id="ViewLog" Value="&lt;a href=&quot;#&quot;&gt;查看安装日志&lt;/a&gt;" />
+  <String Id="HelpHeading" Value="命令行安装选项" />
+  <String Id="HelpText" Value="/install 安装，/repair 修复，/uninstall 卸载。&#xA;/quiet 静默运行，/passive 仅显示进度。&#xA;/norestart 禁止自动重启，/log &quot;路径&quot; 指定日志文件。" />
+</WixLocalization>

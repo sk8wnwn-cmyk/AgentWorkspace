@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WixLocalization xmlns="http://wixtoolset.org/schemas/v4/wxl" Culture="zh-cn" Codepage="936">
+  <String Id="WelcomeDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="WelcomeDlgTitle" Value="{\WixUI_Font_Bigger}安装 Agent Workspace" />
+  <String Id="WelcomeDlgDescription" Value="选择安装位置和快捷方式。单击“下一步”继续。" />
+  <String Id="InstallDirDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="InstallDirDlgTitle" Value="{\WixUI_Font_Title}选择安装位置" />
+  <String Id="InstallDirDlgDescription" Value="可使用默认位置，或选择其他文件夹。" />
+  <String Id="InstallDirDlgFolderLabel" Value="安装目录" />
+  <String Id="BrowseDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="VerifyReadyDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="VerifyReadyDlgInstallTitle" Value="{\WixUI_Font_Title}准备安装" />
+  <String Id="VerifyReadyDlgInstallText" Value="单击“安装”开始。如需调整目录或快捷方式，请返回上一步。" />
+  <String Id="ProgressDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="ExitDialog_Title" Value="[ProductName] 安装向导" />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}向导已完成" />
+  <String Id="ExitDialogDescription" Value="单击“完成”关闭安装向导。" />
+  <String Id="MaintenanceWelcomeDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="MaintenanceTypeDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="CancelDlg_Title" Value="[ProductName] 安装向导" />
+  <String Id="UserExit_Title" Value="[ProductName] 安装向导" />
+  <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}操作已取消" />
+  <String Id="FatalError_Title" Value="[ProductName] 安装向导" />
+  <UI Dialog="WelcomeDlg" Control="Title" Height="30" />
+  <UI Dialog="WelcomeDlg" Control="Description" Y="60" />
+  <UI Dialog="ExitDialog" Control="Title" Height="30" />
+  <UI Dialog="ExitDialog" Control="Description" Y="60" Height="24" />
+  <UI Dialog="ExitDialog" Control="OptionalText" Y="90" Height="30" />
+  <UI Dialog="ExitDialog" Control="OptionalCheckBox" Y="132" Height="22" />
+</WixLocalization>

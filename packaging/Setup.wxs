@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Bundle Name="$(var.DisplayName)" Manufacturer="Agent Workspace" Version="$(var.Version)"
+          UpgradeCode="$(var.BundleUpgradeCode)" IconSourceFile="packaging/assets/AgentWorkspace.ico"
+          DisableModify="button">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl=""
+          LogoFile="packaging/assets/icon.png" ThemeFile="packaging/SetupTheme.xml"
+          LocalizationFile="packaging/Setup.zh-CN.wxl" LaunchTarget="[InstallFolder]\AgentWorkspace.exe" />
+      <Payload SourceFile="packaging/assets/AgentWorkspace.ico" Name="setup.ico" />
+      <Payload SourceFile="$(var.AssetFolder)\primary.png" />
+      <Payload SourceFile="$(var.AssetFolder)\primary-hover.png" />
+      <Payload SourceFile="$(var.AssetFolder)\primary-pressed.png" />
+    </BootstrapperApplication>
+    <Variable Name="InstallFolder" Type="formatted" Value="[LocalAppDataFolder]Programs\$(var.InstallDirectory)" Persisted="yes" />
+    <Variable Name="DesktopShortcut" Type="numeric" Value="1" Persisted="yes" />
+    <?ifdef Validation ?>
+    <Variable Name="LaunchArguments" Type="formatted" Value="--data &quot;[InstallFolder]\ValidationData&quot;" />
+    <?endif?>
+    <util:ProductSearch Variable="ExistingMsi" ProductCode="$(var.ProductCode)" Result="state" />
+    <!-- An already registered standalone MSI continues to own maintenance for its version. -->
+    <bal:Condition Condition="WixBundleInstalled OR ExistingMsi &lt;&gt; 5" Message="已通过 MSI 安装此版本。可从开始菜单打开应用，或在 Windows 的已安装应用中管理。" />
+    <Chain>
+      <MsiPackage Id="AgentWorkspaceMsi" SourceFile="$(var.MsiSource)" Compressed="yes" Visible="no" DisplayName="Agent Workspace">
+        <MsiProperty Name="INSTALLDIR" Value="[InstallFolder]" />
+        <MsiProperty Name="INSTALLDESKTOPSHORTCUT" Value="[DesktopShortcut]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>
