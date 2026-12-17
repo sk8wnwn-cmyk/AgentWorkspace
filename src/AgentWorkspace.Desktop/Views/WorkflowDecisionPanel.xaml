@@ -1,0 +1,19 @@
+<UserControl x:Class="AgentWorkspace.Desktop.Views.WorkflowDecisionPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls">
+ <Grid Margin="12,0,12,12" RowDefinitions="Auto,*,Auto,Auto">
+ <StackPanel>
+  <ComboBox x:Name="Options" AutomationProperties.Name="候选计划" SelectionChanged="SelectOption" Margin="0,0,0,10"/>
+ </StackPanel>
+ <ui:MessageText x:Name="Preview" Grid.Row="1" Background="Transparent" Foreground="{DynamicResource Text}" FontSize="14" Padding="3,0,6,3" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="交付内容"/>
+ <StackPanel Grid.Row="2" Margin="0,8">
+  <StackPanel x:Name="ReviewAccess" Visibility="Collapsed" Margin="0,0,0,8">
+   <TextBlock x:Name="AccessHint" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+   <Grid ColumnDefinitions="*,Auto">
+    <ComboBox x:Name="ReviewFiles" AutomationProperties.Name="复审文件" MinWidth="60" HorizontalContentAlignment="Stretch"/>
+    <Button Grid.Column="1" x:Name="ReadReview" Content="按路径复审" Margin="6,0,0,0" Click="ReviewFile"/>
+   </Grid>
+  </StackPanel>
+  <TextBlock x:Name="FeedbackLabel" Foreground="{DynamicResource Text}" Text="修改意见" Margin="0,0,0,5"/><TextBox x:Name="Feedback" AutomationProperties.Name="修改意见" AcceptsReturn="True" MaxLength="4000" Height="84" Padding="10,8" VerticalContentAlignment="Top" HorizontalContentAlignment="Left" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" TextChanged="FeedbackChanged"/><TextBlock x:Name="FeedbackError" Text="请填写修改意见。" Margin="0,5,0,0" TextWrapping="Wrap" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/></StackPanel>
+ <StackPanel Grid.Row="3">
+  <WrapPanel HorizontalAlignment="Right"><Button x:Name="Revise" Content="更新方案" Click="RequestRevision" Margin="0,0,6,4" ToolTipService.ShowOnDisabled="True"/><Button x:Name="Confirm" Click="Accept" Style="{StaticResource PrimaryButton}" ToolTipService.ShowOnDisabled="True"/></WrapPanel>
+ </StackPanel></Grid>
+</UserControl>

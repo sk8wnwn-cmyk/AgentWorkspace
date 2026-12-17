@@ -1,0 +1,51 @@
+<UserControl x:Class="AgentWorkspace.Desktop.Views.DesktopApprovalBar"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:views="clr-namespace:AgentWorkspace.Desktop.Views"
+ xmlns:conv="clr-namespace:AgentWorkspace.Desktop.Converters"
+ xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls">
+ <UserControl.Resources>
+  <conv:BoolVisibilityConverter x:Key="ApprovalVisibleIf"/>
+  <conv:EmptyVisibilityConverter x:Key="ApprovalNonEmpty"/>
+ </UserControl.Resources>
+ <Border Style="{StaticResource PendingActionSurface}" Padding="12,0" Margin="0">
+  <Expander IsExpanded="{Binding IsExpanded,Mode=TwoWay}" AutomationProperties.Name="工具审批">
+   <Expander.Header>
+    <StackPanel Orientation="Horizontal">
+     <ui:AppIcon Glyph="{DynamicResource GlyphShield}" Foreground="{DynamicResource Accent}" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <TextBlock Text="{Binding Summary}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Expander.Header>
+   <StackPanel Margin="0,2,0,7">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="182">
+     <StackPanel Margin="0,0,9,0">
+      <TextBlock Text="{Binding Purpose}" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}"
+                 Visibility="{Binding Purpose,Converter={StaticResource ApprovalNonEmpty}}" AutomationProperties.Name="申请用途"/>
+      <TextBlock Text="{Binding Permission,StringFormat=权限  {0}}" TextWrapping="Wrap" Margin="0,5,0,0"
+                 Visibility="{Binding Permission,Converter={StaticResource ApprovalNonEmpty}}" AutomationProperties.Name="申请权限"/>
+      <TextBlock Text="{Binding Target,StringFormat=目标  {0}}" TextWrapping="Wrap" Margin="0,5,0,0"
+                 Visibility="{Binding Target,Converter={StaticResource ApprovalNonEmpty}}"/>
+      <TextBox Text="{Binding Command,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource GlassField}"
+               Padding="6,4" Margin="0,6,0,0" AutomationProperties.Name="原始命令"
+               Visibility="{Binding Command,Converter={StaticResource ApprovalNonEmpty}}"/>
+      <TextBox Text="{Binding ProposedContent,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Background="{DynamicResource GlassField}"
+               Padding="6,4" Margin="0,6,0,0" AutomationProperties.Name="拟写入的完整内容"
+               Visibility="{Binding ProposedContent,Converter={StaticResource ApprovalNonEmpty}}"/>
+      <Expander Header="完整参数" Visibility="{Binding Details,Converter={StaticResource ApprovalNonEmpty}}">
+       <TextBox Text="{Binding Details,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent"
+                Padding="4,2" BorderThickness="0" AutomationProperties.Name="原始审批参数"/>
+      </Expander>
+      <TextBlock Text="DSH 未提供可核对的完整操作详情，此请求只可拒绝。" TextWrapping="Wrap" Margin="0,4,0,0"
+                 Visibility="{Binding Request.Approval.CanApprove,Converter={StaticResource ApprovalVisibleIf},ConverterParameter=inverse}"/>
+     </StackPanel>
+    </ScrollViewer>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+     <Button Content="拒绝" Padding="10,4" MinHeight="26" Margin="0,0,7,0"
+             Command="{Binding DataContext.Shell.RejectToolCommand,RelativeSource={RelativeSource AncestorType=views:ChatView}}" CommandParameter="{Binding Request}"/>
+     <Button Content="允许一次" Padding="10,4" MinHeight="26" Style="{StaticResource PrimaryButton}"
+             Command="{Binding DataContext.Shell.ApproveToolCommand,RelativeSource={RelativeSource AncestorType=views:ChatView}}" CommandParameter="{Binding Request}"/>
+    </StackPanel>
+   </StackPanel>
+  </Expander>
+ </Border>
+</UserControl>

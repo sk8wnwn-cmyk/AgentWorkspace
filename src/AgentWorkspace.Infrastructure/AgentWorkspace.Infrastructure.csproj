@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../AgentWorkspace.Domain/AgentWorkspace.Domain.csproj" />
+    <ProjectReference Include="../AgentWorkspace.Contracts/AgentWorkspace.Contracts.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="AgentWorkspace.IntegrationTests" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Persistence/Migrations/*.sql" /></ItemGroup>
+</Project>

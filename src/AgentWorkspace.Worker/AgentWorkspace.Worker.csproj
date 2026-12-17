@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+    <None Update="Bridges/dsh-session.cjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../AgentWorkspace.Application/AgentWorkspace.Application.csproj" />
+    <ProjectReference Include="../AgentWorkspace.Infrastructure/AgentWorkspace.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
