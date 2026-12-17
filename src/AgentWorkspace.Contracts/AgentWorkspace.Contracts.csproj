@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="../AgentWorkspace.Domain/AgentWorkspace.Domain.csproj" /></ItemGroup>
+</Project>

@@ -1,0 +1,94 @@
+<UserControl x:Class="AgentWorkspace.Desktop.Views.AuroraPaletteEditor"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls"
+ Loaded="OnLoaded" Unloaded="OnUnloaded">
+ <StackPanel>
+  <DockPanel Margin="0,0,0,12">
+   <TextBlock DockPanel.Dock="Right" Text="1–5 色" Style="{StaticResource Secondary}" VerticalAlignment="Center" ToolTip="点击色块预览，保存设置后保留更改"/>
+   <TextBlock Text="背景流光" Style="{StaticResource SectionTitle}" Margin="0"/>
+  </DockPanel>
+  <Grid Margin="0,0,0,8">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="96"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <TextBlock Text="启动 · 待机" VerticalAlignment="Center"/>
+   <WrapPanel x:Name="IdleRow" Grid.Column="1"/>
+   <Button Grid.Column="2" Content="恢复默认" Style="{StaticResource QuietButton}" Click="ResetIdle" AutomationProperties.Name="恢复待机色" Padding="10,4"/>
+  </Grid>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="96"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <TextBlock Text="任务运行中" VerticalAlignment="Center"/>
+   <WrapPanel x:Name="RunningRow" Grid.Column="1"/>
+   <Button Grid.Column="2" Content="恢复默认" Style="{StaticResource QuietButton}" Click="ResetRunning" AutomationProperties.Name="恢复运行色" Padding="10,4"/>
+  </Grid>
+  <Border x:Name="Picker" Visibility="Collapsed" Margin="0,12,0,0" Padding="14"
+          BorderBrush="{DynamicResource GlassStroke}" BorderThickness="1" CornerRadius="14" Background="{DynamicResource GlassField}">
+   <StackPanel>
+    <DockPanel Margin="0,0,0,10">
+     <Button DockPanel.Dock="Right" Content="结束预览" Click="Finish" Padding="10,4"/>
+     <Button x:Name="Remove" DockPanel.Dock="Right" Content="移除" Click="RemoveColor" Margin="0,0,8,0" Padding="10,4"/>
+     <TextBlock x:Name="PreviewTitle" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    </DockPanel>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="136"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,16,0">
+      <Grid x:Name="Field" Height="120" ClipToBounds="True" Cursor="Cross" Focusable="True"
+            AutomationProperties.Name="饱和度与亮度，方向键调整" ToolTip="横向调整饱和度，纵向调整亮度"
+            MouseLeftButtonDown="StartPicking" MouseMove="Pick" MouseLeftButtonUp="StopPicking"
+            KeyDown="Adjust" SizeChanged="PositionMarker">
+       <Rectangle IsHitTestVisible="False">
+        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+         <GradientStop Color="White" Offset="0"/><GradientStop Color="#00FFFFFF" Offset="1"/>
+        </LinearGradientBrush></Rectangle.Fill>
+       </Rectangle>
+       <Rectangle IsHitTestVisible="False">
+        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+         <GradientStop Color="#00000000" Offset="0"/><GradientStop Color="Black" Offset="1"/>
+        </LinearGradientBrush></Rectangle.Fill>
+       </Rectangle>
+       <Grid Width="14" Height="14" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+        <Grid.RenderTransform><TranslateTransform x:Name="Marker"/></Grid.RenderTransform>
+        <Ellipse Stroke="#88000000" StrokeThickness="4"/><Ellipse Margin="1" Stroke="White" StrokeThickness="2"/>
+       </Grid>
+      </Grid>
+      <Grid Height="28" Margin="0,6,0,0">
+       <Border Height="10" CornerRadius="5" Margin="8,0">
+        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+         <GradientStop Offset="0" Color="#FF0000"/><GradientStop Offset=".16667" Color="#FFFF00"/>
+         <GradientStop Offset=".33333" Color="#00FF00"/><GradientStop Offset=".5" Color="#00FFFF"/>
+         <GradientStop Offset=".66667" Color="#0000FF"/><GradientStop Offset=".83333" Color="#FF00FF"/>
+         <GradientStop Offset="1" Color="#FF0000"/>
+        </LinearGradientBrush></Border.Background>
+       </Border>
+       <Slider x:Name="Hue" Minimum="0" Maximum="360" SmallChange="1" LargeChange="15"
+               VerticalAlignment="Center" IsMoveToPointEnabled="True" ValueChanged="ChangeHue" AutomationProperties.Name="色相">
+        <Slider.Template>
+         <ControlTemplate TargetType="Slider">
+          <Track x:Name="PART_Track" Height="22">
+           <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+           <Track.Thumb><Thumb Width="18" Cursor="Hand">
+            <Thumb.Template><ControlTemplate TargetType="Thumb">
+             <Grid Background="Transparent" Height="18">
+              <Ellipse Stroke="White" StrokeThickness="3" Fill="#26000000"/>
+              <Border Style="{StaticResource HoverWash}" CornerRadius="9" ui:ButtonPressFeedback.IsHovered="{TemplateBinding IsMouseOver}"/>
+              <Border Style="{StaticResource PressWash}" CornerRadius="9" ui:ButtonPressFeedback.IsPressed="{TemplateBinding IsDragging}"/>
+             </Grid>
+            </ControlTemplate></Thumb.Template>
+           </Thumb></Track.Thumb>
+           <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+          </Track>
+         </ControlTemplate>
+        </Slider.Template>
+       </Slider>
+      </Grid>
+     </StackPanel>
+     <StackPanel Grid.Column="1">
+      <Border x:Name="Sample" Height="48" CornerRadius="9" BorderThickness="1" BorderBrush="{DynamicResource GlassStroke}"/>
+      <TextBlock Text="色号 · HEX" Style="{StaticResource Secondary}" Margin="0,10,0,4"/>
+      <TextBox x:Name="Hex" MaxLength="7" AutomationProperties.Name="六位十六进制色号" TextChanged="HexChanged" LostKeyboardFocus="NormalizeHex"/>
+      <TextBlock x:Name="HexHint" Text="格式  #RRGGBB" Foreground="{DynamicResource DangerText}" FontSize="12" Visibility="Hidden"/>
+     </StackPanel>
+    </Grid>
+   </StackPanel>
+  </Border>
+ </StackPanel>
+</UserControl>

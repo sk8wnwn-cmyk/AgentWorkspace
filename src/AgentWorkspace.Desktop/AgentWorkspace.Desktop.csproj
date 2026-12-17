@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../../packaging/assets/AgentWorkspace.ico</ApplicationIcon>
+    <AssemblyName>AgentWorkspace</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AgentWorkspace.Contracts/AgentWorkspace.Contracts.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Markdig" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/Fonts/HarmonyOS_SansSC_Regular.ttf;Assets/Fonts/HarmonyOS_SansSC_Semibold.ttf;Assets/Fonts/MiSans-Medium.ttf;Assets/Fonts/MiSans-Semibold.ttf" />
+    <Resource Include="Effects/HomeAurora.ps" />
+    <Content Include="Assets/LobeIcons-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Resource Include="../../packaging/assets/icon.png" Link="Assets/Brand.png" />
+  </ItemGroup>
+</Project>

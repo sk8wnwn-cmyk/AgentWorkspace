@@ -1,0 +1,24 @@
+<UserControl x:Class="AgentWorkspace.Desktop.Views.ActivityRail"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls">
+ <UserControl.Resources>
+  <ResourceDictionary><ResourceDictionary.MergedDictionaries>
+   <ResourceDictionary Source="../Styles/ChatRails.xaml"/>
+  </ResourceDictionary.MergedDictionaries></ResourceDictionary>
+ </UserControl.Resources>
+ <DockPanel VerticalAlignment="Center">
+  <Button x:Name="AllOperations" DockPanel.Dock="Bottom" Style="{StaticResource RailButton}" Margin="0,5,0,0"
+          Click="OpenAll" ToolTip="查看本轮全部操作" AutomationProperties.Name="查看本轮全部操作">
+   <ui:AppIcon Glyph="{DynamicResource GlyphMore}" Foreground="{DynamicResource SecondaryText}" Width="13" Height="13"/>
+  </Button>
+  <ListBox Style="{StaticResource ChatRailList}" ItemsSource="{Binding Shell.Activity.RecentPoints}" AutomationProperties.Name="最近操作">
+   <ListBox.ItemTemplate><DataTemplate>
+    <Button Style="{StaticResource RailButton}" Click="OpenPoint" ToolTip="{Binding Hint}"
+            AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding Kind.Name}">
+     <Path Width="4" Height="4" Stretch="Uniform" Fill="{Binding Kind.Color}" Data="{Binding Kind.Mark}"/>
+    </Button>
+   </DataTemplate></ListBox.ItemTemplate>
+  </ListBox>
+ </DockPanel>
+</UserControl>

@@ -1,0 +1,86 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:views="clr-namespace:AgentWorkspace.Desktop.Views"
+                    xmlns:conv="clr-namespace:AgentWorkspace.Desktop.Converters"
+                    xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls">
+ <conv:EmptyVisibilityConverter x:Key="TimelineNonEmpty"/>
+ <Style x:Key="TimelineToggle" TargetType="Expander">
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Expander">
+   <StackPanel>
+    <ToggleButton Style="{DynamicResource TranscriptAction}" Padding="0,4" HorizontalContentAlignment="Stretch"
+                  IsChecked="{Binding IsExpanded,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+     <DockPanel>
+      <ui:AppIcon x:Name="Chevron" Width="14" Height="14" Glyph="{DynamicResource GlyphChevronRight}"
+                  Margin="0,0,5,0" RenderTransformOrigin=".5,.5"/>
+      <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+     </DockPanel>
+    </ToggleButton>
+    <ContentPresenter x:Name="Details" Visibility="Collapsed" Margin="19,3,0,0"/>
+   </StackPanel>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsExpanded" Value="True">
+     <Setter TargetName="Details" Property="Visibility" Value="Visible"/>
+     <Setter TargetName="Chevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="90"/></Setter.Value></Setter>
+    </Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <DataTemplate x:Key="ExecutionTimeline">
+  <StackPanel>
+   <Border Background="Transparent" BorderBrush="{DynamicResource Divider}" BorderThickness="1,0,0,0"
+           CornerRadius="1" Padding="6,0" Margin="0,0,0,4" HorizontalAlignment="Left">
+    <Expander Style="{StaticResource TimelineToggle}" IsExpanded="{Binding IsActivityExpanded,Mode=TwoWay}" AutomationProperties.Name="执行过程">
+     <Expander.Header>
+      <DockPanel>
+       <TextBlock Foreground="{DynamicResource Text}" DockPanel.Dock="Right" FontSize="12" VerticalAlignment="Center" Opacity="0.82" TextWrapping="NoWrap"
+                  Text="{Binding TimelineStatus,StringFormat={}  ·  {0}}" Margin="3,0,0,0"/>
+       <TextBlock Foreground="{DynamicResource Text}" Text="{Binding Content}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                  VerticalAlignment="Center" ToolTip="{Binding Content}"/>
+      </DockPanel>
+     </Expander.Header>
+     <ContentControl HorizontalContentAlignment="Stretch">
+      <ContentControl.Style>
+       <Style TargetType="ContentControl">
+        <Style.Triggers>
+         <DataTrigger Binding="{Binding IsActivityExpanded}" Value="True">
+          <Setter Property="Content" Value="{Binding}"/>
+         </DataTrigger>
+        </Style.Triggers>
+       </Style>
+      </ContentControl.Style>
+      <ContentControl.ContentTemplate>
+       <DataTemplate>
+        <StackPanel Margin="4,2,4,8">
+         <ItemsControl ItemsSource="{Binding Activity.Operations}" AutomationProperties.Name="执行时间线">
+          <ItemsControl.ItemTemplate>
+           <DataTemplate>
+            <Border BorderBrush="{DynamicResource Divider}" BorderThickness="2,0,0,0" Padding="10,2,0,7">
+             <StackPanel>
+              <TextBlock Foreground="{DynamicResource Text}" Text="{Binding Action}" FontWeight="SemiBold" FontSize="12"/>
+              <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Visibility="{Binding Status,Converter={StaticResource TimelineNonEmpty}}"/>
+              <TextBox Text="{Binding Details,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Padding="0"
+                       BorderThickness="0" Background="Transparent" Visibility="{Binding Details,Converter={StaticResource TimelineNonEmpty}}"/>
+              <TextBox Text="{Binding Error,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Padding="0"
+                       BorderThickness="0" Background="Transparent" Visibility="{Binding Error,Converter={StaticResource TimelineNonEmpty}}"
+                       AutomationProperties.Name="操作错误"/>
+             </StackPanel>
+            </Border>
+           </DataTemplate>
+          </ItemsControl.ItemTemplate>
+         </ItemsControl>
+         <TextBlock Text="{Binding OperationHint}" Style="{StaticResource Secondary}" Visibility="{Binding OperationHint,Converter={StaticResource TimelineNonEmpty}}"/>
+         <TextBox Text="{Binding Activity.Error,Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Padding="0"
+                  BorderThickness="0" Background="Transparent" Visibility="{Binding Activity.Error,Converter={StaticResource TimelineNonEmpty}}"
+                  AutomationProperties.Name="执行错误"/>
+         <Button Content="查看关联任务与文件" HorizontalAlignment="Left" Style="{DynamicResource TranscriptAction}" Padding="8,4"
+                 Visibility="{Binding Message.RunId,Converter={StaticResource TimelineNonEmpty}}"
+                 Command="{Binding DataContext.Shell.InspectRunCommand,RelativeSource={RelativeSource AncestorType=views:ChatView}}" CommandParameter="{Binding}"/>
+        </StackPanel>
+       </DataTemplate>
+      </ContentControl.ContentTemplate>
+     </ContentControl>
+    </Expander>
+   </Border>
+  </StackPanel>
+ </DataTemplate>
+</ResourceDictionary>

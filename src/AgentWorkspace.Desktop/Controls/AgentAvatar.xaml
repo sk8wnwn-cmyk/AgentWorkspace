@@ -1,0 +1,15 @@
+<UserControl x:Class="AgentWorkspace.Desktop.Controls.AgentAvatar" x:Name="Root"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:ui="clr-namespace:AgentWorkspace.Desktop.Controls" Focusable="False" IsHitTestVisible="False">
+ <Border x:Name="Tile" CornerRadius="8">
+  <Grid>
+   <Image x:Name="BrandImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+   <Viewbox x:Name="BuiltInIcon" Margin="4" StretchDirection="DownOnly" Visibility="Collapsed">
+    <ui:AppIcon Glyph="{DynamicResource GlyphAgents}" Foreground="#234269"/>
+   </Viewbox>
+   <Viewbox x:Name="InitialMark" Margin="4" MaxHeight="14" StretchDirection="DownOnly" VerticalAlignment="Center">
+    <TextBlock x:Name="InitialText" Foreground="#234269" FontSize="13" FontWeight="SemiBold"/>
+   </Viewbox>
+  </Grid>
+ </Border>
+</UserControl>
