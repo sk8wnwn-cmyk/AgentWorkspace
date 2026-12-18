@@ -1,0 +1,48 @@
+# .NET构建与本机工具产物；不进入源码归档
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+artifacts/build/
+artifacts/publish/
+artifacts/test-results/
+artifacts/installers/
+/artifacts/
+packaging/*.generated.wxs
+.wix/
+packaging/validation-product-code.txt
+# 真实运行数据和秘密不得提交
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.db
+*.db-wal
+*.db-shm
+runtime-data/
+secrets/
+*.log
+.tools/
+.nuget/
+*.zip
+*.exe
+# Original vendor font binaries are local build inputs only.
+/src/AgentWorkspace.Desktop/Assets/Fonts/*.ttf
+# Local application state and validation material
+**/ui-state.json
+**/ui-drafts.json
+**/external-agent-catalog.json
+**/dsh-acp-dispatch/
+**/dsh-dispatch/
+**/workspace-before*.db*
+**/logs/
+*.sqlite
+*.sqlite3
+*.dmp
+*.trx
+*.pdb
